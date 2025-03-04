@@ -1,0 +1,18 @@
+<%= form_with model: @campaign, local: true do |form| %>
+  <div class="mb-4">
+    <%= form.label :name, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.text_field :name, class: 'mt-1 block w-full p-2 border border-gray-300 rounded-md' %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :description, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.text_area :description, class: 'mt-1 block w-full p-2 border border-gray-300 rounded-md' %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :picture, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.file_field :picture, class: 'mt-1 block w-full p-2 border border-gray-300 rounded-md' %>
+  </div>
+
+  <%= form.submit 'Save Campaign', class: 'bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700' %>
+<% end %>
