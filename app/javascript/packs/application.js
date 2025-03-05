@@ -15,4 +15,61 @@
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
 
-console.log('Hello World from Webpacker')
+document.addEventListener("DOMContentLoaded", function () {
+  const modal = document.getElementById("discountModal");
+  const emailInput = document.getElementById("emailInput");
+  const campaignIdInput = document.getElementById("campaignId");
+  const form = document.getElementById("discountForm");
+  const successModal = document.getElementById("successModal");
+  const successMessage = document.getElementById("successMessage");
+
+  document.querySelectorAll(".show-button").forEach(button => {
+    button.addEventListener("click", function () {
+      console.log("clicked")
+      const campaignId = this.getAttribute("data-campaign-id");
+      campaignIdInput.value = campaignId;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+  });
+
+  // !modal.addEventListener("click", function (event) {
+  //   modal.classList.add("hidden")
+  // });
+
+  window.closeModal = function () {
+    modal.classList.add("hidden");
+  };
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const email = emailInput.value;
+    const campaignId = campaignIdInput.value;
+
+    fetch(`/campaigns/${campaignId}/discount_codes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": document.querySelector("meta[name='csrf-token']").content,
+      },
+      body: JSON.stringify({ email: email }),
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.error) {
+          alert(data.error);
+        } else {
+          successMessage.textContent = `Your discount code is: ${data.discount_code}`;
+          successModal.classList.remove("hidden");
+          successModal.classList.add("flex");
+          closeModal();
+        }
+      })
+      .catch(error => console.error("Error:", error));
+  });
+
+  !successModal.addEventListener("click", function (event) {
+    successModal.classList.add("hidden")
+  });
+});

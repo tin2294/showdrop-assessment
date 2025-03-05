@@ -64,3 +64,4 @@ end
 
 gem 'webpacker'
 gem 'tailwindcss-rails'
+gem 'byebug'

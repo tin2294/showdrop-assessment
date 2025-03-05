@@ -13,4 +13,7 @@ Rails.application.routes.draw do
   # root "posts#index"
   resources :campaigns
   root "campaigns#index"
+  resources :campaigns do
+    resources :discount_codes, only: [:create]
+  end
 end
