@@ -13,18 +13,20 @@
 
 body {
   font-family: 'Lato', serif;
-  background-color: #8BC34A;
+  background-color: #8bc34a;
 }
 
 header {
-    color: white;
-    padding-top: 2vh;
+  color: white;
+  padding-top: 2vh;
 }
 
 .campaign-card {
-    background-color: rgba(255, 228, 196, 0.9);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
+  background-color: rgba(255, 228, 196, 0.9);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
 }
 
 .campaign-card .overlay {
@@ -36,7 +38,9 @@ header {
   background-color: rgba(0, 0, 0, 0.2);
   visibility: hidden;
   opacity: 0;
-  transition: visibility 0s 0.3s, opacity 0.3s ease;
+  transition:
+    visibility 0s 0.3s,
+    opacity 0.3s ease;
 }
 
 .campaign-card:hover {
