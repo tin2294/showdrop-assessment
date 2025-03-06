@@ -15,6 +15,7 @@
 // const imagePath = (name) => images(name, true)
 
 document.addEventListener('DOMContentLoaded', function () {
+  // Discounts
   const modal = document.getElementById('discountModal');
   const modals = document.querySelectorAll(".modal"); 
   const emailInput = document.getElementById('emailInput');
@@ -22,11 +23,50 @@ document.addEventListener('DOMContentLoaded', function () {
   const form = document.getElementById('discountForm');
   const successModal = document.getElementById('successModal');
   const successMessage = document.getElementById('successMessage');
+
+  // Campaigns
   const newCampaignButton = document.querySelector('.new-campaign-button');
   const newCampaignModal = document.getElementById('newCampaignModal');
   const closeModal = document.getElementById("closeModal");
   const campaignForm = newCampaignModal.querySelector("form");
   const campaignList = document.getElementById("campaignList");
+
+  // User forms
+  const authModal = document.getElementById('authModal');
+  const loginModalButton = document.getElementById('loginModalButton');
+  const loginForm = document.getElementById('loginForm');
+  const signUpForm = document.getElementById('signUpForm');
+  const showSignUpFormButton = document.getElementById('showSignUpForm');
+  const showLoginFormButton = document.getElementById('showLoginForm');
+  const closeAuthModal = document.getElementById('closeAuthModal');
+
+  if (loginModalButton) {
+    loginModalButton.addEventListener('click', () => {
+      authModal.classList.remove("hidden");
+      authModal.classList.add("flex");
+    })
+  }
+
+  if (closeAuthModal) {
+    closeAuthModal.addEventListener('click', () => {
+      authModal.classList.add("hidden");
+      authModal.classList.remove("flex");
+    })
+  }
+
+  if (showLoginFormButton) {
+    showLoginFormButton.addEventListener('click', () => {
+      loginForm.classList.remove("hidden");
+      signUpForm.classList.add("hidden");
+    })
+  }
+
+  if (showSignUpFormButton) {
+    showSignUpFormButton.addEventListener('click', () => {
+      loginForm.classList.add("hidden");
+      signUpForm.classList.remove("hidden");
+    })
+  }
 
   const flashContainer = document.createElement("div");
   flashContainer.className = "fixed top-4 left-1/2 transform -translate-x-1/2 z-50";
@@ -39,6 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Try me buttons
   document.querySelectorAll('.show-button').forEach((button) => {
     button.addEventListener('click', function () {
       const campaignId = this.getAttribute('data-campaign-id');
@@ -135,11 +176,6 @@ document.addEventListener('DOMContentLoaded', function () {
   !successModal.addEventListener('click', () => {
     successModal.classList.add('hidden');
   });
-
-  newCampaignButton.addEventListener('click', () =>  {
-    newCampaignModal.classList.remove('hidden');
-    newCampaignModal.classList.add('flex');
-  })
 
   if (closeModal) {
     closeModal.addEventListener("click", function () {

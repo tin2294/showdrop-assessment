@@ -15,10 +15,18 @@
   <header class=" text-white p-4">
     <div class="container mx-auto flex justify-between items-center">
       <h1 class="text-3xl">Mini Showdrop</h1>
-      <div class="text-right">
-          <button class="new-campaign-button">
+      <div class="header-right flex items-center gap-4">
+        <% if user_signed_in? %>
+          <%= button_to 'Log Out', destroy_user_session_path, method: :delete, class: 'px-4 py-2 bg-red-600 text-white font-light rounded-lg hover:bg-red-700 transition' %>
+
+          <button class="new-campaign-button px-5 py-2 bg-blue-600 text-white font-light rounded-lg shadow-md hover:bg-blue-700 transition">
             New Campaign
           </button>
+        <% else %>
+          <button id="loginModalButton" class="px-5 py-2 bg-green-600 text-white font-light rounded-lg shadow-md hover:bg-green-700 transition">
+            Log In
+          </button>
+        <% end %>
       </div>
     </div>
   </header>
@@ -27,5 +35,8 @@
     <%= yield %>
   </main>
 </body>
-  <%= render 'modals/new_campaign_modal' %>
+  <% if controller.controller_name == 'campaigns' && controller.action_name == 'index' %>
+    <%= render 'modals/new_campaign_modal' %>
+  <% end %>
+  <%= render 'devise/sessions/new_modal', resource: User.new, resource_name: :user %>
 </html>

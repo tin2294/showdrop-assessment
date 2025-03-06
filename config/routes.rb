@@ -11,6 +11,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  devise_for :users
   resources :campaigns
   root "campaigns#index"
   resources :campaigns do

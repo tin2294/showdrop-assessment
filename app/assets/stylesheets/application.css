@@ -82,3 +82,14 @@ header {
   opacity: 1;
   visibility: visible;
 }
+
+.devise-forms {
+  padding: 16px;
+  margin: 8px;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
