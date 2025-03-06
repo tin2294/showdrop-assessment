@@ -25,10 +25,22 @@ document.addEventListener('DOMContentLoaded', function () {
   const newCampaignButton = document.querySelector('.new-campaign-button');
   const newCampaignModal = document.getElementById('newCampaignModal');
   const closeModal = document.getElementById("closeModal");
+  const campaignForm = newCampaignModal.querySelector("form");
+  const campaignList = document.getElementById("campaignList");
+
+  const flashContainer = document.createElement("div");
+  flashContainer.className = "fixed top-4 left-1/2 transform -translate-x-1/2 z-50";
+  document.body.prepend(flashContainer);
+
+  if (newCampaignButton) {
+    newCampaignButton.addEventListener("click", () => {
+      newCampaignModal.classList.remove("hidden");
+      newCampaignModal.classList.add("flex");
+    });
+  }
 
   document.querySelectorAll('.show-button').forEach((button) => {
     button.addEventListener('click', function () {
-      console.log('clicked');
       const campaignId = this.getAttribute('data-campaign-id');
       campaignIdInput.value = campaignId;
       modal.classList.remove('hidden');
@@ -36,9 +48,55 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // !modal.addEventListener("click", function (event) {
-  //   modal.classList.add("hidden")
-  // });
+  if (closeModal) {
+    closeModal.addEventListener("click", () => {
+      newCampaignModal.classList.add("hidden");
+    });
+  }
+
+  if (campaignForm) {
+    campaignForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      fetch(campaignForm.action, {
+        method: "POST",
+        body: new FormData(campaignForm),
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.error) {
+            alert(data.error);
+          } else {
+            newCampaignModal.classList.add("hidden");
+            campaignForm.reset();
+
+            flashContainer.innerHTML = `
+              <div class="bg-blue-500 text-white p-3 rounded-md shadow-md text-center">
+                Campaign successfully created!
+              </div>
+            `;
+
+            setTimeout(() => {
+              flashContainer.innerHTML = "";
+            }, 3000);
+            fetch("/campaigns")
+              .then((response) => response.text())
+              .then((html) => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, "text/html");
+                const updatedList = doc.getElementById("campaignList");
+                if (updatedList) {
+                  campaignList.innerHTML = updatedList.innerHTML;
+                }
+              })
+          }
+        })
+        .catch((error) => console.error("Error:", error));
+    });
+  }
 
   window.closeModal = function () {
     modal.classList.add('hidden');
@@ -67,7 +125,8 @@ document.addEventListener('DOMContentLoaded', function () {
           successMessage.textContent = `Your discount code is: ${data.discount_code}`;
           successModal.classList.remove('hidden');
           successModal.classList.add('flex');
-          closeModal();
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
         }
       })
       .catch((error) => console.error('Error:', error));
@@ -78,7 +137,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   newCampaignButton.addEventListener('click', () =>  {
-    console.log("clicked button");
     newCampaignModal.classList.remove('hidden');
     newCampaignModal.classList.add('flex');
   })
@@ -88,7 +146,6 @@ document.addEventListener('DOMContentLoaded', function () {
       newCampaignModal.classList.add("hidden");
     });
   }
-
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       modals.forEach((modal) => modal.classList.add("hidden"));

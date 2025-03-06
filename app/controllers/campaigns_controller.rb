@@ -10,13 +10,17 @@ class CampaignsController < ApplicationController
 
     def create
         @campaign = Campaign.new(campaign_params)
-
         if @campaign.save
-            redirect_to campaigns_path, notice: 'Campaign was successfully created.'
+          respond_to do |format|
+            format.json { render json: { message: "Campaign created successfully!" }, status: :created }
+          end
         else
-            render :new
+          respond_to do |format|
+            format.json { render json: { error: @campaign.errors.full_messages.join(", ") }, status: :unprocessable_entity }
+          end
         end
     end
+
 
     def update
         respond_to do |format|
