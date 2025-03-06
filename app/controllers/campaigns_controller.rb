@@ -1,34 +1,21 @@
+require 'open-uri'
+
 class CampaignsController < ApplicationController
-    before_action :set_campaign, only: %i[show edit update destroy]
+    before_action :set_campaign, only: %i[edit update destroy]
 
     def index
         @campaigns = Campaign.all
-    end
-
-    def show
-        
-    end
-
-    def new
         @campaign = Campaign.new
     end
 
     def create
         @campaign = Campaign.new(campaign_params)
 
-        respond_to do |format|
-            if @campaign.save
-                format.html { redirect_to @campaign, notice: 'Campaign was successfully created.' }
-                format.json {render :show, status: :created, location: @campaign }
-            else
-                format.html { render :new }
-                format.json { render json: @campaign.errors, status: :unprocessable_entity }
-            end
+        if @campaign.save
+            redirect_to campaigns_path, notice: 'Campaign was successfully created.'
+        else
+            render :new
         end
-    end
-
-    def edit
-        
     end
 
     def update

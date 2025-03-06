@@ -1,0 +1,26 @@
+<div id="newCampaignModal" class="fixed inset-0 hidden items-center justify-center new-campaign-modal">
+  <div class="bg-white p-6 rounded-md shadow-lg max-w-md relative">
+    <button id="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl">
+      &times;
+    </button>
+
+    <%= form_with model: @campaign, local: true do |form| %>
+      <div class="mb-4">
+          <%= form.label :name, "Campaign Title", class: 'block text-sm font-medium text-gray-700' %>
+          <%= form.text_field :name, class: 'mt-1 block w-full p-2 border border-gray-300 rounded-md' %>
+      </div>
+
+      <div class="mb-4">
+          <%= form.label :description, "Campaign Details", class: 'block text-sm font-medium text-gray-700' %>
+          <%= form.text_area :description, class: 'mt-1 block w-full p-2 border border-gray-300 rounded-md' %>
+      </div>
+
+      <div class="mb-4">
+          <%= form.label :photo, "Image URL", class: 'block text-sm font-medium text-gray-700' %>
+          <%= form.text_field :photo, class: 'mt-1 block w-full p-2 border border-gray-300 rounded-md', placeholder: "Enter image URL" %>
+      </div>
+
+      <%= form.submit 'Save Campaign', class: 'bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700' %>
+    <% end %>
+  </div>
+</div>

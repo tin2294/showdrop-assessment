@@ -82,7 +82,3 @@ header {
   opacity: 1;
   visibility: visible;
 }
-
-#discountModal.hidden {
-  display: none;
-}

@@ -16,11 +16,15 @@
 
 document.addEventListener('DOMContentLoaded', function () {
   const modal = document.getElementById('discountModal');
+  const modals = document.querySelectorAll(".modal"); 
   const emailInput = document.getElementById('emailInput');
   const campaignIdInput = document.getElementById('campaignId');
   const form = document.getElementById('discountForm');
   const successModal = document.getElementById('successModal');
   const successMessage = document.getElementById('successMessage');
+  const newCampaignButton = document.querySelector('.new-campaign-button');
+  const newCampaignModal = document.getElementById('newCampaignModal');
+  const closeModal = document.getElementById("closeModal");
 
   document.querySelectorAll('.show-button').forEach((button) => {
     button.addEventListener('click', function () {
@@ -69,7 +73,25 @@ document.addEventListener('DOMContentLoaded', function () {
       .catch((error) => console.error('Error:', error));
   });
 
-  !successModal.addEventListener('click', function (event) {
+  !successModal.addEventListener('click', () => {
     successModal.classList.add('hidden');
+  });
+
+  newCampaignButton.addEventListener('click', () =>  {
+    console.log("clicked button");
+    newCampaignModal.classList.remove('hidden');
+    newCampaignModal.classList.add('flex');
+  })
+
+  if (closeModal) {
+    closeModal.addEventListener("click", function () {
+      newCampaignModal.classList.add("hidden");
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      modals.forEach((modal) => modal.classList.add("hidden"));
+    }
   });
 });
