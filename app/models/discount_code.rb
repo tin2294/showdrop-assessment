@@ -10,7 +10,6 @@ class DiscountCode < ApplicationRecord
   private
 
   def generate_unique_code
-    # byebug
     self.code ||= loop do
       random_code = SecureRandom.hex(5).upcase
       break random_code unless DiscountCode.exists?(code: random_code)
