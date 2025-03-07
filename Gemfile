@@ -56,11 +56,14 @@ group :development do
   gem "web-console"
 end
 
-group :test do
-  # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
-  gem "selenium-webdriver"
+group :development, :test do
+  gem 'rspec-rails'
+  gem 'capybara'
+  gem 'selenium-webdriver'
+  gem 'factory_bot_rails'
 end
+
+gem 'rails-controller-testing', group: :test
 
 gem 'webpacker'
 gem 'tailwindcss-rails'
