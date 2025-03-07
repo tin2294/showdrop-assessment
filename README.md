@@ -44,7 +44,7 @@ The `Customer` model is just a model to store the emails of the customers. I hav
 
 A `Campaign` can have multiple `DiscountCode`s but a `Customer` can only have one `DiscountCode` per `Campaign`, but can have `DiscountCode`s for all products.
 
-For demo purposes I have created a couple of test files with some simple [`CampaignController` tests](https://github.com/tin2294/showdrop-assessment/blob/main/spec/controllers/campaigns_controller_spec.rb) and a [feature test for the `Index` page](https://github.com/tin2294/showdrop-assessment/blob/main/spec/features/campaigns_index_spec.rb). These have also been incorporated into GitHub Actions.
+For demo purposes I have created a couple of test files with some simple [`CampaignController` tests](https://github.com/tin2294/showdrop-assessment/blob/main/spec/controllers/campaigns_controller_spec.rb) and a [feature test for the `Index` page](https://github.com/tin2294/showdrop-assessment/blob/main/spec/features/campaigns_index_spec.rb).
 
 ## DEMO
 In [this video](https://www.loom.com/share/da5f77720bda4f37bb5a78e3517d7a08?sid=5239dd0c-413c-4f8d-8bbc-f0c015c3e98e), I walk you through the app.
@@ -109,3 +109,4 @@ bundle exec rspec
 - [] Edit and Destroy actions
 - [] Refactoring
 - [] Responsiveness
+- [] Incorporate tests into GitHub Actions

@@ -60,8 +60,3 @@ jobs:
           RAILS_ENV: test
         run: bundle exec rake db:prepare
 
-      - name: Run tests
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/campaign_manager_sd_test
-        run: bundle exec rspec
