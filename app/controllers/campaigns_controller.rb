@@ -22,7 +22,6 @@ class CampaignsController < ApplicationController
     end
   end
 
-
   def update
       respond_to do |format|
           if @campaign.update(campaign_params)
