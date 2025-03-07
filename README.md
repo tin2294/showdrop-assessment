@@ -47,7 +47,7 @@ A `Campaign` can have multiple `DiscountCode`s but a `Customer` can only have on
 For demo purposes I have created a couple of test files with some simple [`CampaignController` tests](https://github.com/tin2294/showdrop-assessment/blob/main/spec/controllers/campaigns_controller_spec.rb) and a [feature test for the `Index` page](https://github.com/tin2294/showdrop-assessment/blob/main/spec/features/campaigns_index_spec.rb). These have also been incorporated into GitHub Actions.
 
 ## DEMO
-In this video, I walk you through the app.
+In [this video](https://www.loom.com/share/da5f77720bda4f37bb5a78e3517d7a08?sid=5239dd0c-413c-4f8d-8bbc-f0c015c3e98e), I walk you through the app.
 
 ## Setup Instructions
 
@@ -102,3 +102,10 @@ Run the RSpec tests to make sure everything is set up correctly:
 ```
 bundle exec rspec
 ```
+
+## Some areas of improvement
+- [] Production environment setup
+- [] More comprehensive testing
+- [] Edit and Destroy actions
+- [] Refactoring
+- [] Responsiveness
