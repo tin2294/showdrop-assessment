@@ -69,5 +69,11 @@ jobs:
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
 
+      - name: Set up database
+        run: |
+          cp config/database.yml.github_actions config/database.yml
+          bundle exec rake db:create
+          bundle exec rake db:schema:load
+
       - name: Run tests
         run: bundle exec rspec
